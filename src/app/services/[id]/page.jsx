@@ -75,8 +75,8 @@ export default async function ServiceDetailPage({ params }) {
   const { id } = await params;
 
   const singleData=data.find((d)=>d.id==id)
-
-  return (
+  if(singleData){
+     return (
      <div className="flex flex-col md:flex-row items-center justify-center min-h-screen gap-10 p-10">
       <div className="max-w-lg">
         <h1 className="text-3xl font-bold text-blue-600 mb-3">
@@ -94,5 +94,15 @@ export default async function ServiceDetailPage({ params }) {
         />
       </div>
     </div>
-  );
+  )
+}
+  else{
+return (
+  <> <p>Not Found Service</p></>
+  
+)
+  }
+  
+
+ 
 }
